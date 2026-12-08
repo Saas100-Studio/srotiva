@@ -40,6 +40,9 @@ export function securityHeaders(environment = process.env.NODE_ENV) {
 const nextConfig = {
   typedRoutes: false,
   poweredByHeader: false,
+  // Canonical redirects must compare the original host: Next.js otherwise
+  // normalizes 127.0.0.1 to localhost and redirects loopback requests to themselves.
+  skipProxyUrlNormalize: true,
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders() },

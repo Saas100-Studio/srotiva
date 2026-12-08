@@ -32,6 +32,7 @@ export default defineConfig({
     env: { APP_URL: baseURL },
     url: `${baseURL}/login`,
     reuseExistingServer: !process.env.CI,
+    stdout: "pipe",
     timeout: 120_000,
   },
 });

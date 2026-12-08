@@ -10,6 +10,13 @@ async function expectNoAccessibilityViolations(page: Page) {
 }
 
 test.describe("public and authentication pages", () => {
+  test("the canonical login URL responds without a redirect", async ({ request }) => {
+    const response = await request.get("/login?next=%2Fdashboard", { maxRedirects: 0 });
+
+    expect(response.status()).toBe(200);
+    expect(response.headers().location).toBeUndefined();
+  });
+
   test("homepage exposes the primary product navigation", async ({ page }) => {
     await page.goto("/");
 
